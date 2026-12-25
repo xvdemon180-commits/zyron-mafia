@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZΛYRON MAFIA — BEYOND THE LIES.</title>
+  <title>ZΛYRON MAFIA 3D — BEYOND THE LIES.</title>
   <style>
     :root {
       --zy-obsidian: #08090d;
@@ -21,10 +21,9 @@
     }
 
     body {
-      background-color: var(--zy-obsidian);
+      background: var(--zy-obsidian);
       color: var(--zy-platinum);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -37,46 +36,44 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(8, 9, 13, 0.94);
+      z-index: 20;
+      background: rgba(8, 9, 13, 0.92);
       border-bottom: 1px solid rgba(191, 195, 204, 0.2);
       backdrop-filter: blur(8px);
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 12px 16px;
     }
 
-    .topbar {
+    .header-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .z-mark {
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(191, 195, 204, 0.65);
+      width: 36px;
+      height: 36px;
       background: var(--zy-graphite);
+      border: 1px solid rgba(191, 195, 204, 0.65);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 18px;
-      color: var(--zy-platinum);
+      font-size: 17px;
     }
 
-    .demo-badge {
+    .badge {
       font-size: 11px;
       padding: 5px 10px;
       border-radius: 6px;
@@ -85,627 +82,468 @@
       color: var(--zy-titanium);
     }
 
-    .nav-bar {
+    main.wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      main.wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-box {
+      background: radial-gradient(circle at 50% 25%, #191d24 0%, var(--zy-obsidian) 75%);
+      border: 1px solid rgba(191, 195, 204, 0.24);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      min-height: 430px;
+    }
+
+    #sceneCanvas {
+      width: 100%;
+      height: 430px;
+      display: block;
+    }
+
+    .hud-overlay {
+      position: absolute;
+      inset: 14px 14px auto 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 12px;
+      pointer-events: none;
     }
 
-    .nav-tabs {
+    .hud-pill {
+      background: rgba(8, 9, 13, 0.82);
+      border: 1px solid rgba(191, 195, 204, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--zy-platinum);
+    }
+
+    .controls-col {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .panel {
+      background: var(--zy-graphite);
+      border: 1px solid rgba(191, 195, 204, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .panel h2 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(191, 195, 204, 0.14);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--zy-titanium);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="color"] {
+      width: 100%;
+      background: var(--zy-obsidian);
+      color: var(--zy-platinum);
+      border: 1px solid rgba(191, 195, 204, 0.3);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    input[type="color"] {
+      height: 36px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 10px;
     }
 
     button {
       font-family: inherit;
       cursor: pointer;
       border: none;
-    }
-
-    .tab-btn {
-      padding: 7px 13px;
-      border-radius: 6px;
-      font-size: 12px;
-      background: var(--zy-graphite);
-      color: var(--zy-titanium);
-      border: 1px solid rgba(191, 195, 204, 0.2);
-    }
-
-    .tab-btn.active {
-      background: var(--zy-platinum);
-      color: var(--zy-obsidian);
-      font-weight: 700;
-      border-color: var(--zy-platinum);
-    }
-
-    .ghost-btn {
-      padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      background: transparent;
-      color: var(--zy-grey);
-      border: 1px solid rgba(191, 195, 204, 0.25);
-    }
-
-    .ghost-btn:hover {
-      color: var(--zy-platinum);
-      border-color: rgba(191, 195, 204, 0.55);
-    }
-
-    .primary-btn {
-      padding: 10px 18px;
       border-radius: 7px;
-      font-size: 13px;
+      padding: 9px 14px;
+      font-size: 12px;
       font-weight: 700;
+    }
+
+    .btn-primary {
       background: var(--zy-platinum);
       color: var(--zy-obsidian);
     }
 
-    .primary-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .secondary-btn {
-      padding: 10px 18px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      background: var(--zy-graphite);
+    .btn-secondary {
+      background: var(--zy-obsidian);
       color: var(--zy-platinum);
       border: 1px solid rgba(191, 195, 204, 0.35);
     }
 
-    main {
-      padding: 28px 0 56px;
-    }
-
-    .panel {
-      background: var(--zy-graphite);
-      border: 1px solid rgba(191, 195, 204, 0.2);
-      border-radius: 14px;
-      padding: 24px;
-    }
-
-    .hero {
-      padding: 32px 24px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(24px, 4vw, 42px);
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    /* البطاقات القابلة للقلب */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-      margin-top: 20px;
-    }
-
-    .card-scene {
-      width: 100%;
-      height: 320px;
-      perspective: 1100px;
-      background: transparent;
-    }
-
-    .card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-    }
-
-    .card-inner.animated {
-      transition: transform 0.55s ease;
-    }
-
-    .card-inner.flipped {
-      transform: rotateY(180deg);
-    }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 12px;
-      padding: 18px;
-      background: linear-gradient(160deg, #161920 0%, var(--zy-obsidian) 100%);
-      border: 1px solid rgba(191, 195, 204, 0.36);
-      box-shadow: inset 0 0 0 1px rgba(236, 238, 242, 0.06), 0 18px 36px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-back {
-      align-items: center;
-      text-align: center;
-    }
-
-    .diamond {
-      width: 76px;
-      height: 76px;
-      border: 1px solid rgba(191, 195, 204, 0.45);
-      transform: rotate(45deg);
-      display: grid;
-      place-items: center;
-    }
-
-    .diamond span {
-      transform: rotate(-45deg);
-      font-size: 30px;
-      font-weight: 800;
-      color: var(--zy-platinum);
-    }
-
-    .card-front {
-      transform: rotateY(180deg);
-      text-align: right;
-    }
-
-    .badge-syndicate {
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: rgba(142, 28, 34, 0.22);
-      border: 1px solid var(--zy-crimson);
-      color: #e48388;
-    }
-
-    .badge-civic {
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--zy-graphite);
-      border: 1px solid rgba(191, 195, 204, 0.45);
-      color: var(--zy-platinum);
-    }
-
-    .player-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(191, 195, 204, 0.12);
-      font-size: 13px;
-    }
-
-    .player-row:last-child {
-      border-bottom: none;
-    }
-
-    .status-alive {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: var(--zy-obsidian);
-      border: 1px solid rgba(191, 195, 204, 0.3);
-      color: var(--zy-platinum);
-    }
-
-    .status-out {
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: rgba(142, 28, 34, 0.24);
-      border: 1px solid var(--zy-crimson);
-      color: #e48388;
-    }
-
-    .log-list {
+    .log {
       list-style: none;
       display: grid;
-      gap: 8px;
-      max-height: 290px;
+      gap: 6px;
+      max-height: 150px;
       overflow-y: auto;
-    }
-
-    .log-item {
       font-size: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: rgba(8, 9, 13, 0.72);
+      color: var(--zy-titanium);
+    }
+
+    .log li {
+      background: rgba(8, 9, 13, 0.68);
       border: 1px solid rgba(191, 195, 204, 0.12);
-      color: var(--zy-titanium);
-    }
-
-    .hidden-section {
-      display: none;
-    }
-
-    .muted {
-      color: var(--zy-grey);
-      font-size: 13px;
-    }
-
-    .sub {
-      color: var(--zy-titanium);
-      font-size: 14px;
+      border-radius: 6px;
+      padding: 7px 10px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container">
-      <div class="topbar">
-        <div class="brand">
-          <div class="z-mark">Z</div>
-          <div>
-            <div style="font-weight: 800; font-size: 16px;">ZΛYRON MAFIA</div>
-            <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);">
-              BEYOND THE LIES · ZAYRON INDUSTRIES
-            </div>
+    <div class="container header-row">
+      <div class="brand">
+        <div class="z-mark">Z</div>
+        <div>
+          <div style="font-weight: 800; font-size: 15px;">ZΛYRON MAFIA — 3D TABLE DEMO</div>
+          <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);">
+            BEYOND THE LIES · ZAYRON INDUSTRIES
           </div>
         </div>
-        <div class="demo-badge">OFFLINE DEMO · نسخة تجريبية محلية لـ GitHub Pages</div>
       </div>
-
-      <div class="nav-bar">
-        <div class="nav-tabs" role="tablist">
-          <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
-          <button class="tab-btn" data-tab="modes" onclick="switchTab('modes')">أوضاع اللعب (5)</button>
-          <button class="tab-btn" data-tab="roles" onclick="switchTab('roles')">الأدوار والبطاقات</button>
-          <button class="tab-btn" data-tab="match" onclick="switchTab('match')">مباراة تجريبية</button>
-        </div>
-
-        <button class="ghost-btn" id="animToggleBtn" onclick="toggleAnimations()">
-          الحركات: مفعّلة
-        </button>
-      </div>
+      <div class="badge">OFFLINE 3D DEMO · محاكاة طاولة محلية لـ GitHub Pages</div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- الرئيسية -->
-    <section id="sec-home">
-      <div class="panel hero">
-        <div class="zy-tracked" style="font-size: 11px; color: var(--zy-grey);">
-          ZAYRON INDUSTRIES · GAME DIVISION
+  <main class="wrap">
+    <div class="stage-box">
+      <div class="hud-overlay">
+        <div class="hud-pill" id="phaseHud">الطور: NIGHT (الجولة 1)</div>
+        <div class="hud-pill" id="roleHud">دورك التجريبي: Detective</div>
+      </div>
+      <canvas id="sceneCanvas"></canvas>
+    </div>
+
+    <div class="controls-col">
+      <div class="panel">
+        <h2>تخصيص شخصية Chibi والطاولة (محلي)</h2>
+
+        <div class="field">
+          <label for="chibiCoat">لون معطف شخصية Chibi</label>
+          <input type="color" id="chibiCoat" value="#bfc3cc" />
         </div>
-        <h1>ZΛYRON MAFIA — BEYOND THE LIES.</h1>
-        <p class="sub" style="max-width: 720px;">
-          نسخة تجريبية محلية من لعبة الاستنتاج الاجتماعي بهوية ZAYRON الداكنة المتماثلة، جاهزة للرفع
-          كملف <code>index.html</code> واحد على GitHub Pages لتجربة البطاقات والأنماط ودورة اللعب المحلية.
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
-          <button class="primary-btn" onclick="switchTab('match')">بدء تجربة محلية</button>
-          <button class="secondary-btn" onclick="switchTab('roles')">استعراض بطاقات الأدوار</button>
+
+        <div class="field">
+          <label for="chibiAccent">لون الوشاح / الشارة</label>
+          <input type="color" id="chibiAccent" value="#8e1c22" />
+        </div>
+
+        <div class="field">
+          <label for="chibiAccessory">إكسسوار الرأس</label>
+          <select id="chibiAccessory">
+            <option value="visor">قناع / حاجب بصري</option>
+            <option value="crown">تاج هندسي</option>
+            <option value="none">بدون إكسسوار</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cameraView">زاوية الكاميرا السينمائية</label>
+          <select id="cameraView">
+            <option value="overview">نظرة شاملة على الطاولة</option>
+            <option value="close">قريب من شخصية Chibi والبطاقة</option>
+            <option value="top">منظور علوي استراتيجي</option>
+          </select>
         </div>
       </div>
 
-      <div class="grid-3">
-        <div class="panel">
-          <h2 style="font-size: 16px; margin-bottom: 6px;">ملف واحد جاهز لـ GitHub Pages</h2>
-          <p class="muted">يعمل مباشرة في المتصفح دون الحاجة لأي أوامر تثبيت أو بناء.</p>
+      <div class="panel">
+        <h2>توزيع البطاقات وتسلسل الطاولة</h2>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="dealCards()">توزيع البطاقات على الطاولة</button>
+          <button class="btn-secondary" onclick="nextPhase()">الطور التالي</button>
+          <button class="btn-secondary" onclick="toggleMotion()" id="motionBtn">الحركة: مفعّلة</button>
         </div>
-        <div class="panel">
-          <h2 style="font-size: 16px; margin-bottom: 6px;">محاكاة محلية واضحة</h2>
-          <p class="muted">اختبر الليل والنهار والتصويت والبطاقات؛ والنتائج هنا محلية ولا تمثل أونلاين حقيقياً.</p>
-        </div>
-        <div class="panel">
-          <h2 style="font-size: 16px; margin-bottom: 6px;">أساس للربط الخلفي لاحقاً</h2>
-          <p class="muted">المطابقة الحقيقية والسرية التامة وحسابات ZIS الموثوقة تُبنى على خادم Node.js وSupabase.</p>
-        </div>
+
+        <ul class="log" id="eventLog" style="margin-top: 12px;">
+          <li>وضع العرض الثلاثي الأبعاد المحلي نشط: النتائج هنا تجريبية ولا تمثل أونلاين حقيقياً.</li>
+        </ul>
       </div>
-    </section>
-
-    <!-- أوضاع اللعب -->
-    <section id="sec-modes" class="hidden-section">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px;">
-        <h2 style="font-size: 22px; font-weight: 800;">أوضاع اللعب (5 أنماط)</h2>
-        <div class="muted">النمط النشط للتجربة: <strong id="activeModeLabel" style="color: var(--zy-platinum);">CLASSIC</strong></div>
-      </div>
-      <div class="grid-3" id="modesContainer"></div>
-    </section>
-
-    <!-- الأدوار والبطاقات -->
-    <section id="sec-roles" class="hidden-section">
-      <h2 style="font-size: 22px; font-weight: 800;">موسوعة الأدوار وبطاقات الهوية</h2>
-      <p class="muted" style="margin-top: 4px;">اضغط على أي بطاقة لقلبها وقراءة القيود وشروط الفوز.</p>
-      <div class="cards-grid" id="rolesContainer"></div>
-    </section>
-
-    <!-- مباراة تجريبية محلية -->
-    <section id="sec-match" class="hidden-section">
-      <div class="panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px;">
-        <div>
-          <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);" id="matchModeTag">
-            محاكاة محلية · CLASSIC
-          </div>
-          <h2 style="font-size: 20px; font-weight: 800; margin-top: 4px;" id="matchStatusTitle">
-            الجولة 1 — الطور الحالي: الليل
-          </h2>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <button class="primary-btn" id="nextPhaseBtn" onclick="advancePhase()">الانتقال للطور التالي</button>
-          <button class="secondary-btn" onclick="resetDemoMatch()">إعادة ضبط التجربة</button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="panel">
-          <h3 style="font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid rgba(191,195,204,0.15);">
-            اللاعبون في المحاكاة المحلية (اختر هدفاً أثناء النهار للتصويت التجريبي)
-          </h3>
-          <div id="playersList" style="margin-top: 6px;"></div>
-        </div>
-
-        <div class="panel">
-          <h3 style="font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid rgba(191,195,204,0.15);">
-            سجل الأحداث المحلي
-          </h3>
-          <ul class="log-list" id="matchLog" style="margin-top: 10px;"></ul>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
-  <script>
-    const ROLES = [
-      {
-        id: 'network_chief',
-        name: 'Network Chief',
-        team: 'syndicate',
-        symbol: 'Z-01',
-        summary: 'يقود تنسيق الشبكة الليلية ويحمي هوية بعض الحلفاء من الفحص المباشر.',
-        restriction: 'لا يستهدف نفس اللاعب جولتين متتاليتين.',
-        winCondition: 'تساوي أو تفوق أعضاء الشبكة على المدنيين النشطين.'
-      },
-      {
-        id: 'mafia_operative',
-        name: 'Mafia Operative',
-        team: 'syndicate',
-        symbol: 'M-02',
-        summary: 'عضو فاعل في التنظيم يشارك في قرارات الاستهداف الليلي والتمويه النهاري.',
-        restriction: 'تنسيق ليلي ضمن أعضاء الشبكة فقط.',
-        winCondition: 'انتصار الشبكة بتحييد أغلبية المدنيين.'
-      },
-      {
-        id: 'detective',
-        name: 'Detective',
-        team: 'civic',
-        symbol: 'D-03',
-        summary: 'يفحص انتماء لاعب واحد ليلاً لكشف مؤشرات الولاء.',
-        restriction: 'فحص واحد لكل ليلة.',
-        winCondition: 'انتصار الفريق المدني بكشف وتحييد التنظيم.'
-      },
-      {
-        id: 'doctor',
-        name: 'Doctor',
-        team: 'civic',
-        symbol: 'H-04',
-        summary: 'يؤمّن حماية طبية للاعب واحد خلال الليل ضد التهديدات المباشرة.',
-        restriction: 'لا يمكن حماية نفس الهدف مرتين متتاليتين.',
-        winCondition: 'انتصار الفريق المدني.'
-      },
-      {
-        id: 'governor',
-        name: 'Governor',
-        team: 'civic',
-        symbol: 'G-05',
-        summary: 'يتمتع بثقل تصويتي مضاعف أو قرار إجرائي حاسم أثناء النهار.',
-        restriction: 'يُفعّل مرة واحدة في المباراة وفق قواعد النمط.',
-        winCondition: 'انتصار الفريق المدني.'
-      },
-      {
-        id: 'sniper',
-        name: 'Sniper',
-        team: 'civic',
-        symbol: 'S-06',
-        summary: 'يصوّب بدقة عالية على هدف محدد في أنماط التحقيق الخاص.',
-        restriction: 'ذخيرة محدودة في الجولة.',
-        winCondition: 'انتصار الفريق المدني.'
-      },
-      {
-        id: 'citizen',
-        name: 'Citizen',
-        team: 'civic',
-        symbol: 'C-07',
-        summary: 'يعتمد على الاستنتاج المنطقي وقراءة السلوك والتصويت النهاري الدقيق.',
-        restriction: 'بدون قدرة ليلية نشطة.',
-        winCondition: 'انتصار الفريق المدني.'
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+    const canvas = document.getElementById('sceneCanvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x08090d, 0.045);
+
+    const camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 100);
+    camera.position.set(0, 6.2, 9.5);
+    camera.lookAt(0, 0.5, 0);
+
+    // إضاءة سينمائية داكنة متوازنة
+    const ambient = new THREE.AmbientLight(0xeceef2, 0.55);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(0xbfc3cc, 1.35);
+    keyLight.position.set(5, 9, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0x8e1c22, 1.4, 18);
+    rimLight.position.set(-4, 3.5, -3);
+    scene.add(rimLight);
+
+    // طاولة دائرية جرافيتية بحافة تيتانيوم
+    const tableGroup = new THREE.Group();
+    const tableTop = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.2, 4.2, 0.28, 48),
+      new THREE.MeshStandardMaterial({ color: 0x202329, roughness: 0.55, metalness: 0.25 })
+    );
+    tableTop.position.y = 0;
+    tableGroup.add(tableTop);
+
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(4.22, 0.06, 16, 64),
+      new THREE.MeshStandardMaterial({ color: 0xbfc3cc, roughness: 0.3, metalness: 0.8 })
+    );
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 0.14;
+    tableGroup.add(rim);
+
+    const pedestal = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.1, 1.6, 2.2, 32),
+      new THREE.MeshStandardMaterial({ color: 0x08090d, roughness: 0.7, metalness: 0.4 })
+    );
+    pedestal.position.y = -1.2;
+    tableGroup.add(pedestal);
+    scene.add(tableGroup);
+
+    // بناء شخصية Chibi قابلة للتخصيص
+    const coatColorInput = document.getElementById('chibiCoat');
+    const accentColorInput = document.getElementById('chibiAccent');
+    const accessoryInput = document.getElementById('chibiAccessory');
+    const cameraViewInput = document.getElementById('cameraView');
+
+    const coatMat = new THREE.MeshStandardMaterial({ color: 0xbfc3cc, roughness: 0.4, metalness: 0.35 });
+    const accentMat = new THREE.MeshStandardMaterial({ color: 0x8e1c22, roughness: 0.45, metalness: 0.2 });
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xeceef2, roughness: 0.5, metalness: 0.1 });
+
+    function createChibi(isPlayer) {
+      const g = new THREE.Group();
+
+      // جذع قصير بطابع Chibi
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.4, 0.65, 20), coatMat);
+      body.position.y = 0.48;
+      g.add(body);
+
+      // وشاح / شارة
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.08, 12, 24), accentMat);
+      scarf.rotation.x = Math.PI / 2;
+      scarf.position.y = 0.78;
+      g.add(scarf);
+
+      // رأس كبير نسبياً بأسلوب Chibi
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 24), headMat);
+      head.position.y = 1.24;
+      g.add(head);
+
+      // إكسسوار اختياري
+      const visor = new THREE.Mesh(
+        new THREE.BoxGeometry(0.62, 0.13, 0.25),
+        new THREE.MeshStandardMaterial({ color: 0x08090d, roughness: 0.2, metalness: 0.8 })
+      );
+      visor.position.set(0, 1.26, 0.36);
+      visor.name = 'acc_visor';
+      g.add(visor);
+
+      const crown = new THREE.Mesh(
+        new THREE.ConeGeometry(0.28, 0.32, 6),
+        accentMat
+      );
+      crown.position.set(0, 1.82, 0);
+      crown.name = 'acc_crown';
+      g.add(crown);
+
+      if (isPlayer) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.55, 0.66, 32),
+          new THREE.MeshBasicMaterial({ color: 0xeceef2, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.16;
+        g.add(ring);
       }
-    ];
 
-    const MODES = [
-      { id: 'classic', code: 'MODE 01', name: 'CLASSIC', desc: 'المواجهة الكلاسيكية بين التنظيم والمدنيين.' },
-      { id: 'shadow_hunt', code: 'MODE 02', name: 'SHADOW HUNT', desc: 'مطاردات الظلال والتحقيق الخاص والقناص.' },
-      { id: 'the_council', code: 'MODE 03', name: 'THE COUNCIL', desc: 'مناورات المجلس والثقل التصويتي السياسي.' },
-      { id: 'deception', code: 'MODE 04', name: 'DECEPTION', desc: 'التمويه وتضليل الهويات واختبار المصداقية.' },
-      { id: 'last_night', code: 'MODE 05', name: 'LAST NIGHT', desc: 'متغيرات ديناميكية بين الجولات ومفاجآت تكتيكية.' }
-    ];
+      return g;
+    }
 
-    let animationsEnabled = true;
-    let selectedMode = MODES[0];
+    const seats = 6;
+    const chibis = [];
+    const cards = [];
+
+    for (let i = 0; i < seats; i++) {
+      const angle = (i / seats) * Math.PI * 2;
+      const radius = 3.35;
+      const chibi = createChibi(i === 0);
+      chibi.position.set(Math.cos(angle) * radius, 0.14, Math.sin(angle) * radius);
+      chibi.lookAt(0, 0.14, 0);
+      scene.add(chibi);
+      chibis.push(chibi);
+
+      // بطاقة موضوعة على الطاولة أمام كل مقعد
+      const card = new THREE.Mesh(
+        new THREE.BoxGeometry(0.55, 0.03, 0.8),
+        new THREE.MeshStandardMaterial({ color: 0x08090d, roughness: 0.3, metalness: 0.7 })
+      );
+      const cardRadius = 2.15;
+      card.position.set(Math.cos(angle) * cardRadius, 0.17, Math.sin(angle) * cardRadius);
+      card.rotation.y = -angle + Math.PI / 2;
+      scene.add(card);
+      cards.push({ mesh: card, baseAngle: angle, dealing: false, progress: 1 });
+    }
+
+    function syncAppearance() {
+      coatMat.color.set(coatColorInput.value);
+      accentMat.color.set(accentColorInput.value);
+      const acc = accessoryInput.value;
+      chibis.forEach(c => {
+        const v = c.getObjectByName('acc_visor');
+        const cr = c.getObjectByName('acc_crown');
+        if (v) v.visible = acc === 'visor';
+        if (cr) cr.visible = acc === 'crown';
+      });
+    }
+
+    coatColorInput.addEventListener('input', syncAppearance);
+    accentColorInput.addEventListener('input', syncAppearance);
+    accessoryInput.addEventListener('change', syncAppearance);
+    syncAppearance();
+
+    let motionEnabled = true;
     let round = 1;
-    let phase = 'NIGHT'; // NIGHT | DAY | ENDED
-    let players = [];
-    let logs = [];
+    let phase = 'NIGHT';
 
-    function initPlayers() {
-      const names = ['أنت (محلي)', 'طارق', 'ليلى', 'سالم', 'نور', 'مروان'];
-      const assigned = [
-        ROLES.find(r => r.id === 'detective'),
-        ROLES.find(r => r.id === 'network_chief'),
-        ROLES.find(r => r.id === 'doctor'),
-        ROLES.find(r => r.id === 'mafia_operative'),
-        ROLES.find(r => r.id === 'citizen'),
-        ROLES.find(r => r.id === 'citizen')
-      ];
-      players = names.map((name, i) => ({
-        id: 'p' + (i + 1),
-        name,
-        role: assigned[i],
-        alive: true,
-        isHuman: i === 0
-      }));
+    function pushLog(msg) {
+      const ul = document.getElementById('eventLog');
+      const li = document.createElement('li');
+      li.textContent = msg;
+      ul.prepend(li);
     }
 
-    function switchTab(tabName) {
-      ['home', 'modes', 'roles', 'match'].forEach(t => {
-        document.getElementById('sec-' + t).classList.toggle('hidden-section', t !== tabName);
+    window.dealCards = function () {
+      cards.forEach((c, idx) => {
+        c.dealing = true;
+        c.progress = -idx * 0.12;
       });
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-    }
+      pushLog(`تم تشغيل حركة توزيع البطاقات على الطاولة (الجولة ${round} — محاكاة محلية).`);
+    };
 
-    function toggleAnimations() {
-      animationsEnabled = !animationsEnabled;
-      document.getElementById('animToggleBtn').textContent =
-        'الحركات: ' + (animationsEnabled ? 'مفعّلة' : 'مُعطّلة');
-      renderRoles();
-    }
-
-    function selectMode(modeId) {
-      selectedMode = MODES.find(m => m.id === modeId) || MODES[0];
-      document.getElementById('activeModeLabel').textContent = selectedMode.name;
-      document.getElementById('matchModeTag').textContent = 'محاكاة محلية · ' + selectedMode.name;
-      renderModes();
-    }
-
-    function renderModes() {
-      const container = document.getElementById('modesContainer');
-      container.innerHTML = MODES.map(m => {
-        const active = m.id === selectedMode.id;
-        return `
-          <div class="panel" style="${active ? 'border-color: var(--zy-platinum);' : ''}">
-            <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);">${m.code}</div>
-            <h3 style="font-size: 18px; font-weight: 800; margin: 6px 0;">${m.name}</h3>
-            <p class="muted" style="margin-bottom: 14px;">${m.desc}</p>
-            <button class="${active ? 'primary-btn' : 'secondary-btn'}" style="width: 100%;" onclick="selectMode('${m.id}')">
-              ${active ? 'النمط المحدد' : 'اختيار هذا النمط'}
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderRoles() {
-      const container = document.getElementById('rolesContainer');
-      container.innerHTML = ROLES.map(r => {
-        const badgeClass = r.team === 'syndicate' ? 'badge-syndicate' : 'badge-civic';
-        const animClass = animationsEnabled ? 'animated' : '';
-        return `
-          <button class="card-scene" onclick="this.querySelector('.card-inner').classList.toggle('flipped')" aria-label="بطاقة ${r.name}">
-            <div class="card-inner ${animClass}">
-              <div class="card-face card-back">
-                <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);">ZΛYRON MAFIA</div>
-                <div class="diamond"><span>Z</span></div>
-                <div class="muted" style="font-size: 11px;">اضغط لكشف البطاقة</div>
-              </div>
-              <div class="card-face card-front">
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(191,195,204,0.18); padding-bottom:8px;">
-                  <span class="${badgeClass}">${r.team}</span>
-                  <span class="muted" style="font-family: monospace; font-size: 11px;">${r.symbol}</span>
-                </div>
-                <div>
-                  <div style="font-weight: 800; font-size: 17px; margin-bottom: 4px;">${r.name}</div>
-                  <div style="font-size: 12px; color: var(--zy-titanium);">${r.summary}</div>
-                </div>
-                <div style="font-size: 11px; color: var(--zy-grey); border-top:1px solid rgba(191,195,204,0.15); padding-top:8px;">
-                  <div><strong style="color:var(--zy-platinum);">القيد:</strong> ${r.restriction}</div>
-                  <div style="margin-top:4px;"><strong style="color:var(--zy-platinum);">الفوز:</strong> ${r.winCondition}</div>
-                </div>
-              </div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function votePlayer(playerId) {
-      if (phase !== 'DAY') return;
-      const target = players.find(p => p.id === playerId && p.alive);
-      if (!target) return;
-      target.alive = false;
-      logs.unshift(`تصويت النهار (الجولة ${round}): تم استبعاد ${target.name} (${target.role.name}) في محاكاة محلية.`);
-      renderMatch();
-    }
-
-    function advancePhase() {
-      if (phase === 'ENDED') return;
+    window.nextPhase = function () {
       if (phase === 'NIGHT') {
-        const victim = players.find(p => p.alive && !p.isHuman && p.role.team === 'civic');
-        if (victim) {
-          victim.alive = false;
-          logs.unshift(`الليل ${round}: تم استبعاد ${victim.name} (${victim.role.name}) في محاكاة محلية.`);
-        }
         phase = 'DAY';
-      } else if (phase === 'DAY') {
-        if (round >= 3) {
-          phase = 'ENDED';
-          logs.unshift('انتهت الجولة التجريبية المحلية (3 جولات).');
-        } else {
-          round += 1;
-          phase = 'NIGHT';
-          logs.unshift(`بدء الليل ${round} في وضع ${selectedMode.name}.`);
-        }
+        ambient.color.setHex(0xeceef2);
+        ambient.intensity = 0.85;
+        pushLog(`بدء طور النهار في الجولة ${round} (محاكاة محلية).`);
+      } else {
+        round += 1;
+        phase = 'NIGHT';
+        ambient.color.setHex(0x858b95);
+        ambient.intensity = 0.4;
+        pushLog(`حلول الليل ${round} وبدء الاستعدادات التكتيكية (محاكاة محلية).`);
       }
-      renderMatch();
+      document.getElementById('phaseHud').textContent = `الطور: ${phase} (الجولة ${round})`;
+    };
+
+    window.toggleMotion = function () {
+      motionEnabled = !motionEnabled;
+      document.getElementById('motionBtn').textContent = 'الحركة: ' + (motionEnabled ? 'مفعّلة' : 'مُعطّلة');
+    };
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, rect.width);
+      const h = Math.max(320, rect.height);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
     }
+    window.addEventListener('resize', resize);
+    resize();
 
-    function resetDemoMatch() {
-      round = 1;
-      phase = 'NIGHT';
-      initPlayers();
-      logs = ['تمت إعادة ضبط المباراة التجريبية المحلية (OFFLINE DEMO).'];
-      renderMatch();
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      if (motionEnabled) t += 0.02;
+
+      // حركة تنفس خفيفة لشخصيات Chibi
+      chibis.forEach((c, idx) => {
+        c.position.y = 0.14 + (motionEnabled ? Math.sin(t * 2 + idx) * 0.04 : 0);
+      });
+
+      // حركة توزيع البطاقات نحو مواقعها على الطاولة
+      cards.forEach(c => {
+        if (c.dealing) {
+          c.progress += motionEnabled ? 0.035 : 0.25;
+          const clamped = Math.max(0, Math.min(1, c.progress));
+          const r = THREE.MathUtils.lerp(0.25, 2.15, clamped);
+          c.mesh.position.x = Math.cos(c.baseAngle) * r;
+          c.mesh.position.z = Math.sin(c.baseAngle) * r;
+          c.mesh.position.y = 0.17 + Math.sin(clamped * Math.PI) * 0.45;
+          if (clamped >= 1) c.dealing = false;
+        }
+      });
+
+      // تحديث موقع الكاميرا حسب الاختيار
+      const view = cameraViewInput.value;
+      const desiredPos =
+        view === 'close'
+          ? new THREE.Vector3(3.6, 2.4, 4.4)
+          : view === 'top'
+          ? new THREE.Vector3(0.01, 11.5, 0.2)
+          : new THREE.Vector3(Math.sin(t * 0.25) * 0.8, 6.2, 9.5);
+
+      camera.position.lerp(desiredPos, 0.08);
+      camera.lookAt(0, 0.55, 0);
+
+      renderer.render(scene, camera);
     }
-
-    function renderMatch() {
-      const phaseText = phase === 'NIGHT' ? 'الليل' : phase === 'DAY' ? 'النهار (يمكنك التصويت على لاعب نشط)' : 'منتهية';
-      document.getElementById('matchStatusTitle').textContent = `الجولة ${round} — الطور الحالي: ${phaseText}`;
-      document.getElementById('nextPhaseBtn').disabled = phase === 'ENDED';
-
-      document.getElementById('playersList').innerHTML = players.map(p => {
-        const canVote = phase === 'DAY' && p.alive;
-        return `
-          <div class="player-row">
-            <div>
-              <strong>${p.name}</strong>
-              <span class="muted" style="margin-right: 6px;">(${p.role.name})</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              ${canVote ? `<button class="ghost-btn" onclick="votePlayer('${p.id}')">تصويت</button>` : ''}
-              <span class="${p.alive ? 'status-alive' : 'status-out'}">${p.alive ? 'نشط' : 'مستبعد'}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('matchLog').innerHTML = logs.map(entry => `<li class="log-item">${entry}</li>`).join('');
-    }
-
-    initPlayers();
-    logs = ['وضع العرض المحلي نشط: النتائج هنا محلية ولا تمثل مباراة أونلاين حقيقية.'];
-    renderModes();
-    renderRoles();
-    renderMatch();
+    animate();
   </script>
 </body>
 </html>
