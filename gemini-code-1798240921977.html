@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZΛYRON MAFIA — BEYOND THE LIES.</title>
+  <style>
+    :root {
+      --zy-obsidian: #08090d;
+      --zy-graphite: #202329;
+      --zy-titanium: #bfc3cc;
+      --zy-platinum: #eceef2;
+      --zy-grey: #858b95;
+      --zy-crimson: #8e1c22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--zy-obsidian);
+      color: var(--zy-platinum);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .zy-tracked {
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 9, 13, 0.94);
+      border-bottom: 1px solid rgba(191, 195, 204, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .z-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(191, 195, 204, 0.65);
+      background: var(--zy-graphite);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--zy-platinum);
+    }
+
+    .demo-badge {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--zy-graphite);
+      border: 1px solid rgba(191, 195, 204, 0.28);
+      color: var(--zy-titanium);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: var(--zy-graphite);
+      color: var(--zy-titanium);
+      border: 1px solid rgba(191, 195, 204, 0.2);
+    }
+
+    .tab-btn.active {
+      background: var(--zy-platinum);
+      color: var(--zy-obsidian);
+      font-weight: 700;
+      border-color: var(--zy-platinum);
+    }
+
+    .ghost-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: transparent;
+      color: var(--zy-grey);
+      border: 1px solid rgba(191, 195, 204, 0.25);
+    }
+
+    .ghost-btn:hover {
+      color: var(--zy-platinum);
+      border-color: rgba(191, 195, 204, 0.55);
+    }
+
+    .primary-btn {
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--zy-platinum);
+      color: var(--zy-obsidian);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--zy-graphite);
+      color: var(--zy-platinum);
+      border: 1px solid rgba(191, 195, 204, 0.35);
+    }
+
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .panel {
+      background: var(--zy-graphite);
+      border: 1px solid rgba(191, 195, 204, 0.2);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .hero {
+      padding: 32px 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* البطاقات القابلة للقلب */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .card-scene {
+      width: 100%;
+      height: 320px;
+      perspective: 1100px;
+      background: transparent;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .card-inner.animated {
+      transition: transform 0.55s ease;
+    }
+
+    .card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 18px;
+      background: linear-gradient(160deg, #161920 0%, var(--zy-obsidian) 100%);
+      border: 1px solid rgba(191, 195, 204, 0.36);
+      box-shadow: inset 0 0 0 1px rgba(236, 238, 242, 0.06), 0 18px 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-back {
+      align-items: center;
+      text-align: center;
+    }
+
+    .diamond {
+      width: 76px;
+      height: 76px;
+      border: 1px solid rgba(191, 195, 204, 0.45);
+      transform: rotate(45deg);
+      display: grid;
+      place-items: center;
+    }
+
+    .diamond span {
+      transform: rotate(-45deg);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--zy-platinum);
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+      text-align: right;
+    }
+
+    .badge-syndicate {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(142, 28, 34, 0.22);
+      border: 1px solid var(--zy-crimson);
+      color: #e48388;
+    }
+
+    .badge-civic {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--zy-graphite);
+      border: 1px solid rgba(191, 195, 204, 0.45);
+      color: var(--zy-platinum);
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(191, 195, 204, 0.12);
+      font-size: 13px;
+    }
+
+    .player-row:last-child {
+      border-bottom: none;
+    }
+
+    .status-alive {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--zy-obsidian);
+      border: 1px solid rgba(191, 195, 204, 0.3);
+      color: var(--zy-platinum);
+    }
+
+    .status-out {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(142, 28, 34, 0.24);
+      border: 1px solid var(--zy-crimson);
+      color: #e48388;
+    }
+
+    .log-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(8, 9, 13, 0.72);
+      border: 1px solid rgba(191, 195, 204, 0.12);
+      color: var(--zy-titanium);
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    .muted {
+      color: var(--zy-grey);
+      font-size: 13px;
+    }
+
+    .sub {
+      color: var(--zy-titanium);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <div class="z-mark">Z</div>
+          <div>
+            <div style="font-weight: 800; font-size: 16px;">ZΛYRON MAFIA</div>
+            <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);">
+              BEYOND THE LIES · ZAYRON INDUSTRIES
+            </div>
+          </div>
+        </div>
+        <div class="demo-badge">OFFLINE DEMO · نسخة تجريبية محلية لـ GitHub Pages</div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="nav-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+          <button class="tab-btn" data-tab="modes" onclick="switchTab('modes')">أوضاع اللعب (5)</button>
+          <button class="tab-btn" data-tab="roles" onclick="switchTab('roles')">الأدوار والبطاقات</button>
+          <button class="tab-btn" data-tab="match" onclick="switchTab('match')">مباراة تجريبية</button>
+        </div>
+
+        <button class="ghost-btn" id="animToggleBtn" onclick="toggleAnimations()">
+          الحركات: مفعّلة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الرئيسية -->
+    <section id="sec-home">
+      <div class="panel hero">
+        <div class="zy-tracked" style="font-size: 11px; color: var(--zy-grey);">
+          ZAYRON INDUSTRIES · GAME DIVISION
+        </div>
+        <h1>ZΛYRON MAFIA — BEYOND THE LIES.</h1>
+        <p class="sub" style="max-width: 720px;">
+          نسخة تجريبية محلية من لعبة الاستنتاج الاجتماعي بهوية ZAYRON الداكنة المتماثلة، جاهزة للرفع
+          كملف <code>index.html</code> واحد على GitHub Pages لتجربة البطاقات والأنماط ودورة اللعب المحلية.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+          <button class="primary-btn" onclick="switchTab('match')">بدء تجربة محلية</button>
+          <button class="secondary-btn" onclick="switchTab('roles')">استعراض بطاقات الأدوار</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <h2 style="font-size: 16px; margin-bottom: 6px;">ملف واحد جاهز لـ GitHub Pages</h2>
+          <p class="muted">يعمل مباشرة في المتصفح دون الحاجة لأي أوامر تثبيت أو بناء.</p>
+        </div>
+        <div class="panel">
+          <h2 style="font-size: 16px; margin-bottom: 6px;">محاكاة محلية واضحة</h2>
+          <p class="muted">اختبر الليل والنهار والتصويت والبطاقات؛ والنتائج هنا محلية ولا تمثل أونلاين حقيقياً.</p>
+        </div>
+        <div class="panel">
+          <h2 style="font-size: 16px; margin-bottom: 6px;">أساس للربط الخلفي لاحقاً</h2>
+          <p class="muted">المطابقة الحقيقية والسرية التامة وحسابات ZIS الموثوقة تُبنى على خادم Node.js وSupabase.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- أوضاع اللعب -->
+    <section id="sec-modes" class="hidden-section">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px;">
+        <h2 style="font-size: 22px; font-weight: 800;">أوضاع اللعب (5 أنماط)</h2>
+        <div class="muted">النمط النشط للتجربة: <strong id="activeModeLabel" style="color: var(--zy-platinum);">CLASSIC</strong></div>
+      </div>
+      <div class="grid-3" id="modesContainer"></div>
+    </section>
+
+    <!-- الأدوار والبطاقات -->
+    <section id="sec-roles" class="hidden-section">
+      <h2 style="font-size: 22px; font-weight: 800;">موسوعة الأدوار وبطاقات الهوية</h2>
+      <p class="muted" style="margin-top: 4px;">اضغط على أي بطاقة لقلبها وقراءة القيود وشروط الفوز.</p>
+      <div class="cards-grid" id="rolesContainer"></div>
+    </section>
+
+    <!-- مباراة تجريبية محلية -->
+    <section id="sec-match" class="hidden-section">
+      <div class="panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px;">
+        <div>
+          <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);" id="matchModeTag">
+            محاكاة محلية · CLASSIC
+          </div>
+          <h2 style="font-size: 20px; font-weight: 800; margin-top: 4px;" id="matchStatusTitle">
+            الجولة 1 — الطور الحالي: الليل
+          </h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button class="primary-btn" id="nextPhaseBtn" onclick="advancePhase()">الانتقال للطور التالي</button>
+          <button class="secondary-btn" onclick="resetDemoMatch()">إعادة ضبط التجربة</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 style="font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid rgba(191,195,204,0.15);">
+            اللاعبون في المحاكاة المحلية (اختر هدفاً أثناء النهار للتصويت التجريبي)
+          </h3>
+          <div id="playersList" style="margin-top: 6px;"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid rgba(191,195,204,0.15);">
+            سجل الأحداث المحلي
+          </h3>
+          <ul class="log-list" id="matchLog" style="margin-top: 10px;"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ROLES = [
+      {
+        id: 'network_chief',
+        name: 'Network Chief',
+        team: 'syndicate',
+        symbol: 'Z-01',
+        summary: 'يقود تنسيق الشبكة الليلية ويحمي هوية بعض الحلفاء من الفحص المباشر.',
+        restriction: 'لا يستهدف نفس اللاعب جولتين متتاليتين.',
+        winCondition: 'تساوي أو تفوق أعضاء الشبكة على المدنيين النشطين.'
+      },
+      {
+        id: 'mafia_operative',
+        name: 'Mafia Operative',
+        team: 'syndicate',
+        symbol: 'M-02',
+        summary: 'عضو فاعل في التنظيم يشارك في قرارات الاستهداف الليلي والتمويه النهاري.',
+        restriction: 'تنسيق ليلي ضمن أعضاء الشبكة فقط.',
+        winCondition: 'انتصار الشبكة بتحييد أغلبية المدنيين.'
+      },
+      {
+        id: 'detective',
+        name: 'Detective',
+        team: 'civic',
+        symbol: 'D-03',
+        summary: 'يفحص انتماء لاعب واحد ليلاً لكشف مؤشرات الولاء.',
+        restriction: 'فحص واحد لكل ليلة.',
+        winCondition: 'انتصار الفريق المدني بكشف وتحييد التنظيم.'
+      },
+      {
+        id: 'doctor',
+        name: 'Doctor',
+        team: 'civic',
+        symbol: 'H-04',
+        summary: 'يؤمّن حماية طبية للاعب واحد خلال الليل ضد التهديدات المباشرة.',
+        restriction: 'لا يمكن حماية نفس الهدف مرتين متتاليتين.',
+        winCondition: 'انتصار الفريق المدني.'
+      },
+      {
+        id: 'governor',
+        name: 'Governor',
+        team: 'civic',
+        symbol: 'G-05',
+        summary: 'يتمتع بثقل تصويتي مضاعف أو قرار إجرائي حاسم أثناء النهار.',
+        restriction: 'يُفعّل مرة واحدة في المباراة وفق قواعد النمط.',
+        winCondition: 'انتصار الفريق المدني.'
+      },
+      {
+        id: 'sniper',
+        name: 'Sniper',
+        team: 'civic',
+        symbol: 'S-06',
+        summary: 'يصوّب بدقة عالية على هدف محدد في أنماط التحقيق الخاص.',
+        restriction: 'ذخيرة محدودة في الجولة.',
+        winCondition: 'انتصار الفريق المدني.'
+      },
+      {
+        id: 'citizen',
+        name: 'Citizen',
+        team: 'civic',
+        symbol: 'C-07',
+        summary: 'يعتمد على الاستنتاج المنطقي وقراءة السلوك والتصويت النهاري الدقيق.',
+        restriction: 'بدون قدرة ليلية نشطة.',
+        winCondition: 'انتصار الفريق المدني.'
+      }
+    ];
+
+    const MODES = [
+      { id: 'classic', code: 'MODE 01', name: 'CLASSIC', desc: 'المواجهة الكلاسيكية بين التنظيم والمدنيين.' },
+      { id: 'shadow_hunt', code: 'MODE 02', name: 'SHADOW HUNT', desc: 'مطاردات الظلال والتحقيق الخاص والقناص.' },
+      { id: 'the_council', code: 'MODE 03', name: 'THE COUNCIL', desc: 'مناورات المجلس والثقل التصويتي السياسي.' },
+      { id: 'deception', code: 'MODE 04', name: 'DECEPTION', desc: 'التمويه وتضليل الهويات واختبار المصداقية.' },
+      { id: 'last_night', code: 'MODE 05', name: 'LAST NIGHT', desc: 'متغيرات ديناميكية بين الجولات ومفاجآت تكتيكية.' }
+    ];
+
+    let animationsEnabled = true;
+    let selectedMode = MODES[0];
+    let round = 1;
+    let phase = 'NIGHT'; // NIGHT | DAY | ENDED
+    let players = [];
+    let logs = [];
+
+    function initPlayers() {
+      const names = ['أنت (محلي)', 'طارق', 'ليلى', 'سالم', 'نور', 'مروان'];
+      const assigned = [
+        ROLES.find(r => r.id === 'detective'),
+        ROLES.find(r => r.id === 'network_chief'),
+        ROLES.find(r => r.id === 'doctor'),
+        ROLES.find(r => r.id === 'mafia_operative'),
+        ROLES.find(r => r.id === 'citizen'),
+        ROLES.find(r => r.id === 'citizen')
+      ];
+      players = names.map((name, i) => ({
+        id: 'p' + (i + 1),
+        name,
+        role: assigned[i],
+        alive: true,
+        isHuman: i === 0
+      }));
+    }
+
+    function switchTab(tabName) {
+      ['home', 'modes', 'roles', 'match'].forEach(t => {
+        document.getElementById('sec-' + t).classList.toggle('hidden-section', t !== tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+    }
+
+    function toggleAnimations() {
+      animationsEnabled = !animationsEnabled;
+      document.getElementById('animToggleBtn').textContent =
+        'الحركات: ' + (animationsEnabled ? 'مفعّلة' : 'مُعطّلة');
+      renderRoles();
+    }
+
+    function selectMode(modeId) {
+      selectedMode = MODES.find(m => m.id === modeId) || MODES[0];
+      document.getElementById('activeModeLabel').textContent = selectedMode.name;
+      document.getElementById('matchModeTag').textContent = 'محاكاة محلية · ' + selectedMode.name;
+      renderModes();
+    }
+
+    function renderModes() {
+      const container = document.getElementById('modesContainer');
+      container.innerHTML = MODES.map(m => {
+        const active = m.id === selectedMode.id;
+        return `
+          <div class="panel" style="${active ? 'border-color: var(--zy-platinum);' : ''}">
+            <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);">${m.code}</div>
+            <h3 style="font-size: 18px; font-weight: 800; margin: 6px 0;">${m.name}</h3>
+            <p class="muted" style="margin-bottom: 14px;">${m.desc}</p>
+            <button class="${active ? 'primary-btn' : 'secondary-btn'}" style="width: 100%;" onclick="selectMode('${m.id}')">
+              ${active ? 'النمط المحدد' : 'اختيار هذا النمط'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRoles() {
+      const container = document.getElementById('rolesContainer');
+      container.innerHTML = ROLES.map(r => {
+        const badgeClass = r.team === 'syndicate' ? 'badge-syndicate' : 'badge-civic';
+        const animClass = animationsEnabled ? 'animated' : '';
+        return `
+          <button class="card-scene" onclick="this.querySelector('.card-inner').classList.toggle('flipped')" aria-label="بطاقة ${r.name}">
+            <div class="card-inner ${animClass}">
+              <div class="card-face card-back">
+                <div class="zy-tracked" style="font-size: 10px; color: var(--zy-grey);">ZΛYRON MAFIA</div>
+                <div class="diamond"><span>Z</span></div>
+                <div class="muted" style="font-size: 11px;">اضغط لكشف البطاقة</div>
+              </div>
+              <div class="card-face card-front">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(191,195,204,0.18); padding-bottom:8px;">
+                  <span class="${badgeClass}">${r.team}</span>
+                  <span class="muted" style="font-family: monospace; font-size: 11px;">${r.symbol}</span>
+                </div>
+                <div>
+                  <div style="font-weight: 800; font-size: 17px; margin-bottom: 4px;">${r.name}</div>
+                  <div style="font-size: 12px; color: var(--zy-titanium);">${r.summary}</div>
+                </div>
+                <div style="font-size: 11px; color: var(--zy-grey); border-top:1px solid rgba(191,195,204,0.15); padding-top:8px;">
+                  <div><strong style="color:var(--zy-platinum);">القيد:</strong> ${r.restriction}</div>
+                  <div style="margin-top:4px;"><strong style="color:var(--zy-platinum);">الفوز:</strong> ${r.winCondition}</div>
+                </div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function votePlayer(playerId) {
+      if (phase !== 'DAY') return;
+      const target = players.find(p => p.id === playerId && p.alive);
+      if (!target) return;
+      target.alive = false;
+      logs.unshift(`تصويت النهار (الجولة ${round}): تم استبعاد ${target.name} (${target.role.name}) في محاكاة محلية.`);
+      renderMatch();
+    }
+
+    function advancePhase() {
+      if (phase === 'ENDED') return;
+      if (phase === 'NIGHT') {
+        const victim = players.find(p => p.alive && !p.isHuman && p.role.team === 'civic');
+        if (victim) {
+          victim.alive = false;
+          logs.unshift(`الليل ${round}: تم استبعاد ${victim.name} (${victim.role.name}) في محاكاة محلية.`);
+        }
+        phase = 'DAY';
+      } else if (phase === 'DAY') {
+        if (round >= 3) {
+          phase = 'ENDED';
+          logs.unshift('انتهت الجولة التجريبية المحلية (3 جولات).');
+        } else {
+          round += 1;
+          phase = 'NIGHT';
+          logs.unshift(`بدء الليل ${round} في وضع ${selectedMode.name}.`);
+        }
+      }
+      renderMatch();
+    }
+
+    function resetDemoMatch() {
+      round = 1;
+      phase = 'NIGHT';
+      initPlayers();
+      logs = ['تمت إعادة ضبط المباراة التجريبية المحلية (OFFLINE DEMO).'];
+      renderMatch();
+    }
+
+    function renderMatch() {
+      const phaseText = phase === 'NIGHT' ? 'الليل' : phase === 'DAY' ? 'النهار (يمكنك التصويت على لاعب نشط)' : 'منتهية';
+      document.getElementById('matchStatusTitle').textContent = `الجولة ${round} — الطور الحالي: ${phaseText}`;
+      document.getElementById('nextPhaseBtn').disabled = phase === 'ENDED';
+
+      document.getElementById('playersList').innerHTML = players.map(p => {
+        const canVote = phase === 'DAY' && p.alive;
+        return `
+          <div class="player-row">
+            <div>
+              <strong>${p.name}</strong>
+              <span class="muted" style="margin-right: 6px;">(${p.role.name})</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${canVote ? `<button class="ghost-btn" onclick="votePlayer('${p.id}')">تصويت</button>` : ''}
+              <span class="${p.alive ? 'status-alive' : 'status-out'}">${p.alive ? 'نشط' : 'مستبعد'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('matchLog').innerHTML = logs.map(entry => `<li class="log-item">${entry}</li>`).join('');
+    }
+
+    initPlayers();
+    logs = ['وضع العرض المحلي نشط: النتائج هنا محلية ولا تمثل مباراة أونلاين حقيقية.'];
+    renderModes();
+    renderRoles();
+    renderMatch();
+  </script>
+</body>
+</html>
